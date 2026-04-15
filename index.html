@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷史探秘：三國鼎立局面的形成</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f1e1;
+            --text-main: #1a1a1a;
+            --text-light: #4a4a4a;
+            --accent-red: #b82b2b;
+            --accent-gold: #b38030;
+            --card-bg: #ffffff;
+            --success: #2e7d32;
+            --error: #c62828;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #e8e3ce 100%);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(184, 43, 43, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(184, 43, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(184, 43, 43, 0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-red);
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+            margin-top: 50px;
+        }
+
+        .section-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            display: none;
+        }
+
+        .quote {
+            background: #fdfbf7;
+            border: 1px solid #e0dcd0;
+            border-left: 4px solid var(--accent-gold);
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            border-radius: 4px;
+        }
+
+        /* Buttons & Interactive */
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: var(--text-main);
+            border: 2px solid var(--accent-red);
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 10px 10px 10px 0;
+        }
+
+        .btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent-red);
+            color: #fff;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-primary:hover {
+            background: #8e1f1f;
+        }
+
+        .btn-option {
+            border-color: #ccc;
+            color: #333;
+        }
+        .btn-option:hover {
+            border-color: var(--accent-gold);
+            background: var(--accent-gold);
+            color: #fff;
+        }
+
+        .feedback {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .feedback.correct { background: #e8f5e9; color: var(--success); border: 1px solid var(--success); }
+        .feedback.wrong { background: #ffebee; color: var(--error); border: 1px solid var(--error); }
+
+        /* Scramble Game */
+        .scramble-words {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .scramble-btn {
+            padding: 15px 25px;
+            font-size: 1.5rem;
+            background: #eee;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .scramble-btn.used { visibility: hidden; }
+        .scramble-answer {
+            min-height: 60px;
+            border: 3px dashed #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            background: #fafafa;
+        }
+
+        /* True/False Grid */
+        .tf-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .tf-item {
+            background: #fcfcfc;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+            flex-wrap: wrap;
+        }
+        .tf-options label {
+            margin-left: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+        .tf-options input[type="radio"] { display: none; }
+        .tf-options input[type="radio"]:checked + span { color: #fff; }
+        .tf-options input[value="true"]:checked + span { background: var(--success); border-color: var(--success); padding: 5px 10px; border-radius: 20px;}
+        .tf-options input[value="false"]:checked + span { background: var(--error); border-color: var(--error); padding: 5px 10px; border-radius: 20px;}
+        
+        .tf-desc {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #555;
+            display: none;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Matching Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #f0f0f0; }
+        select {
+            padding: 10px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        /* Score Reveal */
+        .score-board {
+            text-align: center;
+            padding: 30px;
+            background: var(--accent-red);
+            color: white;
+            border-radius: 12px;
+            margin: 30px 0;
+            display: none;
+        }
+        .score-board h3 { font-size: 2.5rem; margin: 0 0 10px 0; }
+        .score-board p { font-size: 1.5rem; margin: 0; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="fade-in">歷史探秘：三國鼎立局面的形成</h1>
+    
+    <div class="section-box fade-in" style="display: block; text-align: center; background: transparent; box-shadow: none;">
+        <p style="font-size: 1.4rem;">同學，歡迎來到中一中國歷史課。<br>今天，我們不只讀筆記，我們要來「闖關解謎」。準備好開始了嗎？</p>
+        <button class="btn btn-primary" onclick="reveal('part1')">開始第一關：亂世的開端</button>
+    </div>
+
+    <div id="part1" class="section-box">
+        <h2>第一關：天下為何大亂？</h2>
+        
+        <div id="q1-box">
+            <p><strong>任務 1：</strong> 東漢末年，皇帝大權旁落，各個地方的首長不但不聽中央指揮，還自己招募軍隊，互相攻打。這種歷史局面稱為什麼？</p>
+            <button class="btn btn-option" onclick="checkQ1('黃巾')">A. 黃巾之亂</button>
+            <button class="btn btn-option" onclick="checkQ1('州牧')">B. 州牧割據</button>
+            <button class="btn btn-option" onclick="checkQ1('八王')">C. 八王之亂</button>
+            <div id="q1-feedback" class="feedback"></div>
+        </div>
+
+        <div id="q2-box" style="display:none; margin-top:30px; border-top: 2px dashed #eee; padding-top: 30px;">
+            <p><strong>任務 2：</strong> 在這個混亂的時代，軍閥曹操寫下了一首詩：</p>
+            <div class="quote serif">「白骨露於野，千里無雞鳴。生民百遺一，念之斷人腸。」</div>
+            <p>請思考，這首詩反映了當時怎樣的社會狀況？</p>
+            <button class="btn btn-option" onclick="checkQ2('A')">A. 農民大豐收，安居樂業</button>
+            <button class="btn btn-option" onclick="checkQ2('B')">B. 連年戰亂，生靈塗炭，百姓死傷慘重</button>
+            <div id="q2-feedback" class="feedback"></div>
+        </div>
+
+        <div id="q3-box" style="display:none; margin-top:30px; border-top: 2px dashed #eee; padding-top: 30px;">
+            <p><strong>任務 3：重組歷史密碼</strong><br>後來，軍閥<strong>董卓</strong>控制了首都，擁立漢獻帝。他借用皇帝的名義，去命令和控制其他不聽話的諸侯。這個極具野心的政治手段，四字/五字成語是什麼？</p>
+            <p><em>請依序點擊下方字詞重組：</em></p>
+            
+            <div class="scramble-answer" id="scramble-ans"></div>
+            <div class="scramble-words" id="scramble-opts">
+                <div class="scramble-btn" onclick="addWord(this, '以')">以</div>
+                <div class="scramble-btn" onclick="addWord(this, '諸侯')">諸侯</div>
+                <div class="scramble-btn" onclick="addWord(this, '挾')">挾</div>
+                <div class="scramble-btn" onclick="addWord(this, '令')">令</div>
+                <div class="scramble-btn" onclick="addWord(this, '天子')">天子</div>
+            </div>
+            <button class="btn" onclick="resetScramble()">重新排列</button>
+            <div id="q3-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <div id="part2" class="section-box">
+        <h2>第二關：真假三國！你被騙了多久？</h2>
+        <p>我們常聽說三國的故事，但你所知的真的是歷史嗎？<br>以下有 15 個著名事件。請判斷它是<strong>《三國志》(正史)</strong> 還是 <strong>《三國演義》(小說虛構/誇大)</strong>。全部選完後點擊「提交對答案」。</p>
+        
+        <form id="tf-form">
+            <div class="tf-grid" id="events-grid">
+                </div>
+            <br>
+            <button type="button" class="btn btn-primary" style="width:100%; font-size:1.5rem;" onclick="checkPart2()">提交，結算我的稱號！</button>
+        </form>
+
+        <div id="p2-score" class="score-board"></div>
+
+        <div id="part2-5" style="display:none; margin-top: 40px; padding-top: 30px; border-top: 2px dashed #ccc;">
+            <h3>🔍 終極辨別：史書 vs 小說</h3>
+            <p>既然知道了真假，你能分辨這兩本書的特質嗎？請為下列特質選擇對應的書籍：</p>
+            <table>
+                <tr>
+                    <th>特質/內容</th>
+                    <th>屬於哪本書？</th>
+                </tr>
+                <tr>
+                    <td>作者是晉代史學家 <strong>陳壽</strong></td>
+                    <td>
+                        <select id="b1"><option value="">請選擇...</option><option value="史">三國志</option><option value="小">三國演義</option></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>作者是明代小說家 <strong>羅貫中</strong></td>
+                    <td>
+                        <select id="b2"><option value="">請選擇...</option><option value="史">三國志</option><option value="小">三國演義</option></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>內容特點是<strong>「七分實，三分虛」</strong></td>
+                    <td>
+                        <select id="b3"><option value="">請選擇...</option><option value="史">三國志</option><option value="小">三國演義</option></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>是一部嚴謹的<strong>紀傳體斷代史</strong>（正史）</td>
+                    <td>
+                        <select id="b4"><option value="">請選擇...</option><option value="史">三國志</option><option value="小">三國演義</option></select>
+                    </td>
+                </tr>
+            </table>
+            <button class="btn" onclick="checkBooks()">確認配對</button>
+            <div id="books-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <div id="part3" class="section-box">
+        <h2>第三關：決定天下的兩場大戰</h2>
+        <p>群雄經過多年混戰，有兩場決定性的戰役，徹底改變了中國的版圖。請根據描述猜猜是哪場戰役：</p>
+        
+        <div class="quote">
+            <strong>戰役一：</strong> 曹操的勢力逐漸坐大。在這場戰役中，他親自率軍，成功以少勝多擊敗了北方最強大的軍閥袁紹。此戰之後，曹操成功<strong>統一了北方</strong>。
+        </div>
+        <button class="btn btn-option" onclick="checkBattle1('夷陵')">A. 夷陵之戰</button>
+        <button class="btn btn-option" onclick="checkBattle1('官渡')">B. 官渡之戰</button>
+        <button class="btn btn-option" onclick="checkBattle1('赤壁')">C. 赤壁之戰</button>
+        <div id="b1-feedback" class="feedback"></div>
+
+        <div id="battle2-box" style="display:none; margin-top:30px;">
+            <div class="quote">
+                <strong>戰役二：</strong> 曹操統一北方後，想南下統一天下。江東的孫權與荊州的劉備結成同盟。面對曹操用鐵索連在一起的「連環船」，聯軍使用了<strong>火攻</strong>計策，以少勝多大破曹軍！曹操無力南下。
+            </div>
+            <button class="btn btn-option" onclick="checkBattle2('夷陵')">A. 夷陵之戰</button>
+            <button class="btn btn-option" onclick="checkBattle2('官渡')">B. 官渡之戰</button>
+            <button class="btn btn-option" onclick="checkBattle2('赤壁')">C. 赤壁之戰</button>
+            <div id="b2-feedback" class="feedback"></div>
+        </div>
+
+        <div id="battle-summary" style="display:none; margin-top:30px; padding: 20px; background: #fff8e1; border-radius: 8px;">
+            <h3>💡 思考總結</h3>
+            <p>這兩場戰役有什麼共同點？<br>
+            <select id="sum1">
+                <option value="">請選擇...</option>
+                <option value="yes">都是「以少勝多」的著名戰役</option>
+                <option value="no">都是水戰</option>
+            </select></p>
+            <p>這兩場戰役對歷史局面的影響是什麼？<br>
+            <select id="sum2">
+                <option value="">請選擇...</option>
+                <option value="yes">官渡之戰使北方統一，赤壁之戰則開啟了三國鼎立的局面</option>
+                <option value="no">兩場戰爭後，天下立刻統一了</option>
+            </select></p>
+            <button class="btn" onclick="checkSummary()">提交總結</button>
+            <div id="sum-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <div id="part4" class="section-box">
+        <h2>最終關：三分天下與歷史結局</h2>
+        <p>赤壁之戰後，曹、劉、孫各自建國，形成「鼎立」之勢（就像鼎的三隻腳，互相牽制保持平衡）。請根據筆記，完成下方配對：</p>
+        
+        <table>
+            <tr>
+                <th>國號</th>
+                <th>建國者 (稱帝/稱王)</th>
+                <th>首都定都於</th>
+            </tr>
+            <tr>
+                <td><strong>魏</strong> (曹操之子篡漢自立)</td>
+                <td><select id="c1_founder"><option value="">請選擇</option><option value="曹丕">曹丕</option><option value="劉備">劉備</option><option value="孫權">孫權</option></select></td>
+                <td><select id="c1_cap"><option value="">請選擇</option><option value="洛陽">洛陽</option><option value="成都">成都</option><option value="建業">建業</option></select></td>
+            </tr>
+            <tr>
+                <td><strong>漢/蜀漢</strong> (以恢復漢室名義)</td>
+                <td><select id="c2_founder"><option value="">請選擇</option><option value="曹丕">曹丕</option><option value="劉備">劉備</option><option value="孫權">孫權</option></select></td>
+                <td><select id="c2_cap"><option value="">請選擇</option><option value="洛陽">洛陽</option><option value="成都">成都</option><option value="建業">建業</option></select></td>
+            </tr>
+            <tr>
+                <td><strong>吳</strong> (在南方擴張)</td>
+                <td><select id="c3_founder"><option value="">請選擇</option><option value="曹丕">曹丕</option><option value="劉備">劉備</option><option value="孫權">孫權</option></select></td>
+                <td><select id="c3_cap"><option value="">請選擇</option><option value="洛陽">洛陽</option><option value="成都">成都</option><option value="建業">建業</option></select></td>
+            </tr>
+        </table>
+        <button class="btn btn-primary" onclick="checkNations()">確立三國！</button>
+        <div id="nations-feedback" class="feedback"></div>
+
+        <div id="the-end" style="display:none; margin-top:40px; text-align: center;">
+            <h2 style="border:none; color: var(--accent-red);">天下大勢，分久必合，合久必分</h2>
+            <p style="font-size: 1.3rem;">三國的英雄們終會老去。劉禪無能，蜀漢最先被魏國所滅。<br>
+            然而，魏國政權最終落入<strong>司馬家族</strong>手中。司馬炎篡魏，建立<strong>晉朝</strong>，最後消滅吳國，中國重歸統一。</p>
+            <p style="font-size: 1.5rem; font-weight: bold; margin-top: 30px; color: var(--accent-gold);">🎉 恭喜你！完成了「三國鼎立局面的形成」全部學習任務！</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function reveal(id) {
+        document.getElementById(id).style.display = 'block';
+        document.getElementById(id).classList.add('fade-in');
+        setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
+    }
+
+    // 第一關邏輯 (修改為解釋錯誤選項)
+    function checkQ1(ans) {
+        const fb = document.getElementById('q1-feedback');
+        fb.style.display = 'block';
+        if(ans === '州牧') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 答對了！就是「州牧割據」。地方風紀不聽班長的話，還各自帶人打架，天下自然大亂。';
+            reveal('q2-box');
+        } else if(ans === '黃巾') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 不對喔。「黃巾之亂」是東漢末年由張角領導的大規模農民起義，這是一場平民百姓的反抗，並非指地方「首長」擁兵自立的情況。請再想一想！';
+        } else if(ans === '八王') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 錯了喔。「八王之亂」是後來晉朝發生的皇族為了爭奪權力而引發的內戰，時代背景與這裡所說的東漢末年不同。請再想一想！';
+        }
+    }
+
+    function checkQ2(ans) {
+        const fb = document.getElementById('q2-feedback');
+        fb.style.display = 'block';
+        if(ans === 'B') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 完全正確！「白骨露於野」反映了當時極度悲慘的戰爭景況。';
+            reveal('q3-box');
+        } else {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 看看詩中「白骨」、「斷人腸」這些悲慘的字眼，這絕對不是用來形容安居樂業、大豐收的畫面喔。請再仔細讀讀詩句！';
+        }
+    }
+
+    // 重組詞語邏輯
+    let currentScramble = [];
+    const correctScramble = ['挾', '天子', '以', '令', '諸侯'];
+    function addWord(btn, word) {
+        if(btn.classList.contains('used')) return;
+        btn.classList.add('used');
+        currentScramble.push(word);
+        document.getElementById('scramble-ans').innerHTML = currentScramble.join(' ');
+        
+        if(currentScramble.length === 5) {
+            checkScramble();
+        }
+    }
+    function resetScramble() {
+        currentScramble = [];
+        document.getElementById('scramble-ans').innerHTML = '';
+        document.querySelectorAll('.scramble-btn').forEach(btn => btn.classList.remove('used'));
+        document.getElementById('q3-feedback').style.display = 'none';
+    }
+    function checkScramble() {
+        const fb = document.getElementById('q3-feedback');
+        fb.style.display = 'block';
+        if(currentScramble.join('') === correctScramble.join('')) {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 太棒了！正是「挾天子以令諸侯」。這引發了其他群雄的不滿和討伐。';
+            setTimeout(() => reveal('part2'), 1500);
+        } else {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 順序不對喔！邏輯是：先「控制皇帝（天子）」來「命令（令）」其他人。請點擊重新排列。';
+        }
+    }
+
+    // 第二關邏輯 (真假三國)
+    const eventsData = [
+        { id: 'e1', name: "桃園結義", real: false, desc: "歷史上劉關張情同兄弟，但並無正式結拜。" },
+        { id: 'e2', name: "黃巾之亂", real: true, desc: "東漢末年張角領導的大規模農民起義，正史確有其事。" },
+        { id: 'e3', name: "溫酒斬華雄", real: false, desc: "小說虛構為關羽所殺。正史中，華雄是被孫堅斬殺的。" },
+        { id: 'e4', name: "三英戰呂布", real: false, desc: "為了凸顯劉關張武勇而創作的小說情節。" },
+        { id: 'e5', name: "挾天子以令諸侯", real: true, desc: "曹操的確將漢獻帝迎至許都，掌握朝政。" },
+        { id: 'e6', name: "官渡之戰", real: true, desc: "曹操擊敗袁紹，奠定統一北方的基礎。" },
+        { id: 'e7', name: "草船借箭", real: false, desc: "孫權曾乘船查看曹軍，船被射滿箭傾斜，孫權命船掉頭受箭平衡，但並非諸葛亮刻意借箭。" },
+        { id: 'e8', name: "借東風", real: false, desc: "長江冬季偶有東南風是自然現象，諸葛亮並不會法術作法借風。" },
+        { id: 'e9', name: "赤壁之戰", real: true, desc: "孫劉聯軍確實用火攻擊敗了曹軍。" },
+        { id: 'e10', name: "刮骨療毒", real: false, desc: "正史關羽有刮骨療毒，但當時名醫華佗已死，醫生另有其人。" },
+        { id: 'e11', name: "空城計", real: false, desc: "諸葛亮並無對司馬懿使用空城計，小說借鑒了趙雲等人的事蹟。" },
+        { id: 'e12', name: "劉備稱帝", real: true, desc: "曹丕篡魏後，劉備在成都稱帝延續漢室。" },
+        { id: 'e13', name: "七擒孟獲", real: false, desc: "諸葛亮確實南征，但『七擒七縱』缺乏正史實證，多為誇大。" },
+        { id: 'e14', name: "司馬炎建晉朝", real: true, desc: "司馬家族掌控魏國後，司馬炎篡位建晉。" },
+        { id: 'e15', name: "三國由蜀漢統一", real: false, desc: "歷史錯誤。三國最終是由晉朝（司馬家）完成統一的。" }
+    ];
+
+    const grid = document.getElementById('events-grid');
+    eventsData.forEach((event, i) => {
+        const item = document.createElement('div');
+        item.className = 'tf-item';
+        item.innerHTML = `
+            <div><strong>${i+1}. ${event.name}</strong></div>
+            <div class="tf-options">
+                <label><input type="radio" name="${event.id}" value="true"><span>正史</span></label>
+                <label><input type="radio" name="${event.id}" value="false"><span>小說</span></label>
+            </div>
+            <div class="tf-desc" id="desc-${event.id}">${event.real ? '【正史真實】' : '【小說虛構】'} ${event.desc}</div>
+        `;
+        grid.appendChild(item);
+    });
+
+    function checkPart2() {
+        let score = 0;
+        let answered = 0;
+        eventsData.forEach(event => {
+            const selected = document.querySelector(`input[name="${event.id}"]:checked`);
+            if(selected) {
+                answered++;
+                const isTrue = selected.value === 'true';
+                if(isTrue === event.real) score++;
+                document.getElementById(`desc-${event.id}`).style.display = 'block';
+                document.getElementById(`desc-${event.id}`).style.color = (isTrue === event.real) ? 'var(--success)' : 'var(--error)';
+            }
+        });
+
+        if(answered < 15) {
+            alert('請先完成所有15條問題再提交對答案喔！');
+            return;
+        }
+
+        const sb = document.getElementById('p2-score');
+        sb.style.display = 'block';
+        let title = '';
+        if(score === 15) title = '🏆 三國神人！你比歷史學家還厲害！';
+        else if(score >= 10) title = '⭐ 三國達人！你已經超越了大部分被小說騙的人！';
+        else title = '📚 初級學徒！看來你受《三國演義》影響很深，繼續努力研讀正史吧！';
+        
+        sb.innerHTML = `<h3>得分：${score} / 15</h3><p>${title}</p>`;
+        sb.classList.add('fade-in');
+        
+        reveal('part2-5');
+    }
+
+    // 史書與小說配對
+    function checkBooks() {
+        const b1 = document.getElementById('b1').value;
+        const b2 = document.getElementById('b2').value;
+        const b3 = document.getElementById('b3').value;
+        const b4 = document.getElementById('b4').value;
+        const fb = document.getElementById('books-feedback');
+        fb.style.display = 'block';
+
+        if(b1 === '史' && b2 === '小' && b3 === '小' && b4 === '史') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 完全正確！《三國志》是陳壽寫的晉代正史；《三國演義》是羅貫中寫的明代小說（七分實三分虛）。學習歷史必須分清史實與文學！';
+            setTimeout(() => reveal('part3'), 2000);
+        } else {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 有些配對錯了喔。提示：陳壽是嚴謹的史學家；羅貫中是寫虛實交錯故事的小說家。';
+        }
+    }
+
+    // 第三關邏輯 (修改為解釋錯誤選項)
+    function checkBattle1(ans) {
+        const fb = document.getElementById('b1-feedback');
+        fb.style.display = 'block';
+        if(ans === '官渡') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 答對了！官渡之戰是曹操統一北方的關鍵。';
+            reveal('battle2-box');
+        } else if(ans === '夷陵') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 夷陵之戰是後來三國建立後，劉備為關羽報仇而攻打東吳的戰役，並不是曹操對抗袁紹的戰爭喔。請再試試！';
+        } else if(ans === '赤壁') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 赤壁之戰發生在南方的長江流域，是孫劉聯軍對抗曹操的戰役，這題描述的是在「北方」發生的戰役喔。請再試試！';
+        }
+    }
+
+    function checkBattle2(ans) {
+        const fb = document.getElementById('b2-feedback');
+        fb.style.display = 'block';
+        if(ans === '赤壁') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 正確！火燒連環船的經典戰役就是赤壁之戰。';
+            reveal('battle-summary');
+        } else if(ans === '夷陵') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 夷陵之戰雖然也用了火攻，但那是東吳陸遜火燒劉備連營，與曹操的「連環船」無關喔。請再試試！';
+        } else if(ans === '官渡') {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 官渡之戰是曹操在北方打敗袁紹的戰役，那是一場陸戰，並沒有發生在江東，也沒有連環船。請再試試！';
+        }
+    }
+
+    function checkSummary() {
+        const s1 = document.getElementById('sum1').value;
+        const s2 = document.getElementById('sum2').value;
+        const fb = document.getElementById('sum-feedback');
+        fb.style.display = 'block';
+
+        if(s1 === 'yes' && s2 === 'yes') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 總結得非常好！這正是這兩場戰役在歷史上的重大意義。';
+            setTimeout(() => reveal('part4'), 1500);
+        } else {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 提示：想想這兩場戰役雙方人數的比例，以及戰役結束後，歷史版圖發生了什麼巨大的變化？（注意：兩場戰爭後，天下並沒有立刻統一）';
+        }
+    }
+
+    // 最終關：建國配對
+    function checkNations() {
+        const w_f = document.getElementById('c1_founder').value;
+        const w_c = document.getElementById('c1_cap').value;
+        const s_f = document.getElementById('c2_founder').value;
+        const s_c = document.getElementById('c2_cap').value;
+        const o_f = document.getElementById('c3_founder').value;
+        const o_c = document.getElementById('c3_cap').value;
+        
+        const fb = document.getElementById('nations-feedback');
+        fb.style.display = 'block';
+
+        if(w_f === '曹丕' && w_c === '洛陽' && 
+           s_f === '劉備' && s_c === '成都' && 
+           o_f === '孫權' && o_c === '建業') {
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ 恭喜你，完美重現了三國鼎立的版圖！';
+            reveal('the-end');
+        } else {
+            fb.className = 'feedback wrong';
+            fb.innerHTML = '❌ 國君或首都配對有誤喔。提示：曹氏在北方（洛陽），劉備入蜀（成都），孫權據江東（建業）。請再試試！';
+        }
+    }
+</script>
+</body>
+</html>
